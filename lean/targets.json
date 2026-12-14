@@ -9,5 +9,37 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-032742-FE79-GammaRatioLogSecondDerivativeLaplaceMeasure",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "7ea6f4a8b6394d8fb895d81c0f22404d4c1ed990dc8662f4b6323e92f07bc1f7",
+      "source": {
+        "revision": "b78b0e7983df471995ab77dd148b1d669f42ffa2",
+        "path": "README.md",
+        "sha256": "ab547b949e95464aeb1346d472e4c4a5ece6d23a04413c7f45b6468b0fa76f04",
+        "authors": [
+          "Feng Qi",
+          "Wen-Hui Li",
+          "Shu-Bin Yu",
+          "Xin-Yu Du",
+          "Bai-Ni Guo"
+        ],
+        "locator": "Printed page eight, Section Six, subsection One, First open problem.",
+        "prior_credit": "Feng Qi, Wen-Hui Li, Shu-Bin Yu, Xin-Yu Du, and Bai-Ni Guo posed the question in Section Six, subsection One. In the same version, their proof of Theorem Four dot One gives the explicit integral kernel. Their Theorem Three dot One gives its nonnegativity, and the proof of Theorem Four dot One uses the polygamma integral in the handbook edited by Abramowitz and Stegun."
+      },
+      "reading": {
+        "en": {
+          "statement": "Define the gamma function ratio for $t>0$ by\n\n$$f(t)=\\frac{\\left(\\prod_{i=1}^m\\Gamma(1+\\alpha_i t)\\right)\\left(\\prod_{j=1}^n\\Gamma(1+\\beta_j t)\\right)}{\\left(\\prod_{i=1}^m\\prod_{j=1}^n\\Gamma(1+\\lambda_{ij}t)\\right)^\\rho}.$$\n\nFor $a,s>0$, set $K_a(s)=s/(e^{s/a}-1)$. The proposed density on the positive half-line is\n\n$$w_\\rho(s)=\\sum_{i=1}^m K_{\\alpha_i}(s)+\\sum_{j=1}^n K_{\\beta_j}(s)-\\rho\\sum_{i=1}^m\\sum_{j=1}^n K_{\\lambda_{ij}}(s).$$\n\nProve that $w_\\rho$ is measurable and nonnegative on $(0,\\infty)$. Define the measure there by $d\\sigma_\\rho(s)=w_\\rho(s)\\,ds$. Prove that for every $t>0$ the Laplace integrand is integrable with respect to $\\sigma_\\rho$ and\n\n$$\\frac{d^2}{dt^2}\\log f(t)=\\int_{(0,\\infty)}e^{-ts}\\,d\\sigma_\\rho(s).$$",
+          "title": "Explicit Laplace measure for the second logarithmic derivative of a gamma function ratio",
+          "value": "The density determines the Laplace measure directly from the positive matrix and the real exponent. The formula identifies the measure in the complete monotonicity representation of the logarithmic second derivative."
+        },
+        "zh": {
+          "statement": "对 $t>0$，定义伽马函数乘积比\n\n$$f(t)=\\frac{\\left(\\prod_{i=1}^m\\Gamma(1+\\alpha_i t)\\right)\\left(\\prod_{j=1}^n\\Gamma(1+\\beta_j t)\\right)}{\\left(\\prod_{i=1}^m\\prod_{j=1}^n\\Gamma(1+\\lambda_{ij}t)\\right)^\\rho}.$$\n\n对 $a,s>0$，令 $K_a(s)=s/(e^{s/a}-1)$。正半轴上所求测度的候选密度为\n\n$$w_\\rho(s)=\\sum_{i=1}^m K_{\\alpha_i}(s)+\\sum_{j=1}^n K_{\\beta_j}(s)-\\rho\\sum_{i=1}^m\\sum_{j=1}^n K_{\\lambda_{ij}}(s).$$\n\n证明 $w_\\rho$ 在 $(0,\\infty)$ 上可测且非负。在该区间上令 $d\\sigma_\\rho(s)=w_\\rho(s)\\,ds$。证明对每个 $t>0$，拉普拉斯被积函数关于 $\\sigma_\\rho$ 可积，且\n\n$$\\frac{d^2}{dt^2}\\log f(t)=\\int_{(0,\\infty)}e^{-ts}\\,d\\sigma_\\rho(s).$$",
+          "title": "伽马函数乘积比的二阶对数导数及其显式拉普拉斯测度",
+          "value": "显式密度由正矩阵和实数指数直接确定拉普拉斯测度，给出对数二阶导数的完全单调表示中具体的测度。"
+        }
+      }
+    }
+  }
 }
