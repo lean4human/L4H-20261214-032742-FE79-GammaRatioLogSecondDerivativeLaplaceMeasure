@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Singleton rows and columns are allowed, and the exponent can equal two or be negative. Empty dimensions and zero entries lie outside the paper’s scope.",
+      "clause": "parameters-and-marginals",
+      "conclusion": "The same row and column sums are used in the gamma arguments and the two marginal parts of the density.",
+      "definitions": "The two marginal scales are defined by summing all entries in the given row or column. Finite index types represent zero-based copies of the paper’s index sets.",
+      "dependencies": "Theorem Four dot One on page three provides entry positivity, the two marginal definitions and the real exponent range for the second derivative.",
+      "hypotheses": "Strict entry positivity and positive dimensions imply positive row and column sums. The exponent has an inclusive upper bound of two with no lower bound.",
+      "nonvacuity": "A matrix whose entries are all one supplies admissible inputs for every permitted size, including a one-by-one matrix.",
+      "quantifiers": "Every pair of positive natural dimensions, every strictly positive real matrix of those dimensions, and every real exponent at most two are quantified.",
+      "scope_and_credit": "The parameters and index ranges come from the five authors’ Theorem Four dot One, whose first part supplies the setting for their first open problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With a one-by-one matrix and exponent two the numerator and denominator coincide on the positive half-line. The ratio is then identically one there.",
+      "clause": "gamma-ratio",
+      "conclusion": "The resulting positive ratio agrees with the ratio in the paper and is the function whose logarithm is differentiated in the conclusion.",
+      "definitions": "The numerator is the product of the two marginal gamma products. The real power applies to the product of gamma factors over all entries in the denominator.",
+      "dependencies": "Equation Four dot One on page three gives the full placement of the exponent. The proof on page four differentiates the logarithm of this same ratio.",
+      "hypotheses": "Positive marginal and entry scales and a positive argument put all the gamma inputs above one. This makes the gamma factors and powered denominator positive.",
+      "nonvacuity": "A positive argument and unit entries give a finite real ratio with positive denominator, so its logarithm and the derivative obligation are meaningful.",
+      "quantifiers": "For each fixed admissible matrix and exponent, this formula defines the gamma ratio at every positive real argument.",
+      "scope_and_credit": "The gamma ratio is the one introduced by Qi, Li, Yu, Du, and Guo. Its second logarithmic derivative is the quantity requested in their first open problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The expression is taken on the open positive half-line. The total real formula has a defined Lean value at zero, and the measure assigns zero mass there.",
+      "clause": "kernel-and-density",
+      "conclusion": "The proposed density is exactly the coefficient multiplying the Laplace exponential in the last integral on page four.",
+      "definitions": "The elementary kernel divides the Laplace variable by the exponential of that variable divided by its scale, minus one. The two marginal sums are added and the exponent-weighted entry sum is subtracted.",
+      "dependencies": "The proof of Theorem Four dot One obtains these terms by scaling the trigamma integral. Theorem Three dot One supplies the comparison for the combined kernel.",
+      "hypotheses": "Strict positivity of the scale and Laplace variable makes each denominator strictly positive. The bound on the real exponent gives nonnegativity after summing.",
+      "nonvacuity": "If both dimensions are one and the exponent is zero, the two marginal terms coincide and their sum is strictly positive at every positive variable.",
+      "quantifiers": "The density is fixed for every admissible matrix and exponent and is evaluated at each positive real Laplace variable.",
+      "scope_and_credit": "Page four of the five authors’ paper supplies the density. Naming the elementary kernel exposes its common form across all three sums.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is zero mass at zero and below. Lean’s globally measurable extension follows from measurability of total division, the exponential, and finite sums on the real line.",
+      "clause": "positive-measure",
+      "conclusion": "Measurability and positivity make the displayed density define the nonnegative measure of the question. Its distribution function is nondecreasing.",
+      "definitions": "The Lean measure is Lebesgue measure restricted to the positive half-line with the nonnegative density obtained by viewing its values as extended nonnegative reals.",
+      "dependencies": "Page two gives the weak inequality used for the density. The elementary kernel is continuous on the positive half-line, and restriction to this half-line gives the stated support.",
+      "hypotheses": "The two marginal sums together dominate twice the entry sum by the paper’s inequality. Its bound on the exponent therefore gives nonnegativity on the measure’s support.",
+      "nonvacuity": "There is an admissible zero density at exponent two when both dimensions are one. At exponent zero in the same dimensions the density is strictly positive on the support.",
+      "quantifiers": "For all admissible data the target requires a measurable density and a nonnegative value at every positive real Laplace variable.",
+      "scope_and_credit": "This clause turns the five authors’ explicit integral coefficient into the representing measure asked for in the first open problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The integral runs over the open half-line, with bounded kernels near zero and exponential decay at infinity. The zero measure case satisfies both assertions.",
+      "clause": "integrability-and-identity",
+      "conclusion": "The integrability assertion is separate from the equality. The equality identifies the real Laplace integral with the actual logarithmic second derivative.",
+      "definitions": "The real exponential has the negative product of the argument and integration variable as its exponent. The second iterated derivative is applied to the natural logarithm of the entire ratio.",
+      "dependencies": "Page four supplies the derivative and integral after scale substitution. Each kernel is bounded near zero and has an integrable exponential tail, which also gives convergence with the Laplace factor.",
+      "hypotheses": "All scales are positive, the exponent is at most two, and the evaluation argument is positive. The integral uses the same nonnegative density measure specified earlier.",
+      "nonvacuity": "The explicit positive density for a one-by-one unit matrix at exponent zero gives a nonzero example. Integrability rules out an equality obtained by totalizing a divergent integral.",
+      "quantifiers": "For each admissible matrix and exponent, both integrability and the integral identity must hold for every strictly positive real argument.",
+      "scope_and_credit": "This is the equality and convergence asked for on page eight. The proof direction is the positive proposition in Lean, supported by the five authors’ page four calculation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9c99313e370f79f9c4d38a7c2154d75264669d169c5cf640986490c1999d0011",
+  "repository": "lean4human/L4H-20261214-032742-FE79-GammaRatioLogSecondDerivativeLaplaceMeasure",
+  "reviewer_operation": "site-review-pm-NMJX5lpC8E9nFxmcF6qyOu7c6vpQvoF3C9gKXy40",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first question on printed page eight asks for a closed expression of one nondecreasing representing measure and the convergence of its Laplace representation at every positive argument. The ratio and its parameter range are those of the first part of Theorem Four dot One. The target fixes the entire measure by an explicit formula for its density and proves the density properties, convergence, and the specified derivative identity under the same hypotheses. The page four integral gives that density, and the inequality on page two gives positivity. The paper’s second and third open problems are separate requests.",
+  "source_digest": "ab547b949e95464aeb1346d472e4c4a5ece6d23a04413c7f45b6468b0fa76f04",
+  "target_id": "proposition"
+}

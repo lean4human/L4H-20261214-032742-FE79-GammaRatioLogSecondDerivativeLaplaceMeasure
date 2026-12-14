@@ -12,22 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "7ea6f4a8b6394d8fb895d81c0f22404d4c1ed990dc8662f4b6323e92f07bc1f7",
-      "source": {
-        "revision": "b78b0e7983df471995ab77dd148b1d669f42ffa2",
-        "path": "README.md",
-        "sha256": "ab547b949e95464aeb1346d472e4c4a5ece6d23a04413c7f45b6468b0fa76f04",
-        "authors": [
-          "Feng Qi",
-          "Wen-Hui Li",
-          "Shu-Bin Yu",
-          "Xin-Yu Du",
-          "Bai-Ni Guo"
-        ],
-        "locator": "Printed page eight, Section Six, subsection One, First open problem.",
-        "prior_credit": "Feng Qi, Wen-Hui Li, Shu-Bin Yu, Xin-Yu Du, and Bai-Ni Guo posed the question in Section Six, subsection One. In the same version, their proof of Theorem Four dot One gives the explicit integral kernel. Their Theorem Three dot One gives its nonnegativity, and the proof of Theorem Four dot One uses the polygamma integral in the handbook edited by Abramowitz and Stegun."
-      },
       "reading": {
         "en": {
           "statement": "Define the gamma function ratio for $t>0$ by\n\n$$f(t)=\\frac{\\left(\\prod_{i=1}^m\\Gamma(1+\\alpha_i t)\\right)\\left(\\prod_{j=1}^n\\Gamma(1+\\beta_j t)\\right)}{\\left(\\prod_{i=1}^m\\prod_{j=1}^n\\Gamma(1+\\lambda_{ij}t)\\right)^\\rho}.$$\n\nFor $a,s>0$, set $K_a(s)=s/(e^{s/a}-1)$. The proposed density on the positive half-line is\n\n$$w_\\rho(s)=\\sum_{i=1}^m K_{\\alpha_i}(s)+\\sum_{j=1}^n K_{\\beta_j}(s)-\\rho\\sum_{i=1}^m\\sum_{j=1}^n K_{\\lambda_{ij}}(s).$$\n\nProve that $w_\\rho$ is measurable and nonnegative on $(0,\\infty)$. Define the measure there by $d\\sigma_\\rho(s)=w_\\rho(s)\\,ds$. Prove that for every $t>0$ the Laplace integrand is integrable with respect to $\\sigma_\\rho$ and\n\n$$\\frac{d^2}{dt^2}\\log f(t)=\\int_{(0,\\infty)}e^{-ts}\\,d\\sigma_\\rho(s).$$",
@@ -39,7 +23,47 @@
           "title": "伽马函数乘积比的二阶对数导数及其显式拉普拉斯测度",
           "value": "显式密度由正矩阵和实数指数直接确定拉普拉斯测度，给出对数二阶导数的完全单调表示中具体的测度。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The endpoint exponent two is included. When both dimensions are one and the exponent is two all density terms cancel. The measure has no atom at zero and assigns zero mass to the negative half-line.",
+        "correspondence": {
+          "conclusion": "The target specifies the measure via its density, proves measurability and nonnegativity, and requires both integrability and the equality of the integral with the logarithmic second derivative at every positive argument.",
+          "correspondence": "Lean takes sums and products over finite index types and uses the real power on the entire positive denominator product. Its measure with density uses restricted Lebesgue measure, with zero mass outside the positive half-line.",
+          "definitions": "Equation Four dot One defines the ratio of the row and column gamma products to the entrywise gamma product raised to a real power. The final integral on page four gives the positive half-line density in the frozen statement.",
+          "hypotheses": "The matrix has positive integer dimensions and strictly positive real entries. The marginal scales are its row and column sums, the real denominator exponent is at most two, and the evaluation argument is strictly positive.",
+          "reviewer": "site-review-pm-NMJX5lpC8E9nFxmcF6qyOu7c6vpQvoF3C9gKXy40",
+          "scope": "The first open problem is covered for all its parameters, including the zero measure at the degenerate endpoint. The separate questions in the second and third subsections concern the Bernstein representation of the first derivative and the sharpness of the exponential inequality.",
+          "source_statement": "On printed page eight, the first open problem asks for a closed expression for the nondecreasing measure whose Laplace transform converges to the logarithmic second derivative for every positive argument."
+        },
+        "dependencies": "The paper provides the gamma ratio and differentiation in Theorem Four dot One, the polygamma integral from the Abramowitz and Stegun handbook, and density positivity via Theorem Three dot One. The abstract existence theorem cited in the question supplies context for the explicit representation.",
+        "domains": "Both dimensions are positive natural numbers, entries are positive reals, and every real exponent at most two is allowed. The measure lives on the positive real half-line and evaluation uses every positive real argument.",
+        "evidence": {
+          "audit_sha256": "e245388659246ec47aff4ef66bf3ec9990d5fd1d7bb74ee7f23a3887b1400a12",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9c99313e370f79f9c4d38a7c2154d75264669d169c5cf640986490c1999d0011"
+        },
+        "nonvacuity": "The hypotheses are met for every pair of positive dimensions by choosing every matrix entry equal to one. The Laplace identity is checked at every positive real argument, including one.",
+        "preparer": "site-publication-b78b0e7983df471995ab77dd148b1d669f42ffa2",
+        "reviewer": "site-review-pm-NMJX5lpC8E9nFxmcF6qyOu7c6vpQvoF3C9gKXy40",
+        "source_sha256": "ab547b949e95464aeb1346d472e4c4a5ece6d23a04413c7f45b6468b0fa76f04",
+        "target_digest": "7ea6f4a8b6394d8fb895d81c0f22404d4c1ed990dc8662f4b6323e92f07bc1f7"
+      },
+      "source": {
+        "authors": [
+          "Feng Qi",
+          "Wen-Hui Li",
+          "Shu-Bin Yu",
+          "Xin-Yu Du",
+          "Bai-Ni Guo"
+        ],
+        "locator": "Printed page eight, Section Six, subsection One, First open problem.",
+        "path": "README.md",
+        "prior_credit": "Feng Qi, Wen-Hui Li, Shu-Bin Yu, Xin-Yu Du, and Bai-Ni Guo posed the question in Section Six, subsection One. In the same version, their proof of Theorem Four dot One gives the explicit integral kernel. Their Theorem Three dot One gives its nonnegativity, and the proof of Theorem Four dot One uses the polygamma integral in the handbook edited by Abramowitz and Stegun.",
+        "revision": "b78b0e7983df471995ab77dd148b1d669f42ffa2",
+        "sha256": "ab547b949e95464aeb1346d472e4c4a5ece6d23a04413c7f45b6468b0fa76f04"
+      },
+      "state": "ready",
+      "target_digest": "7ea6f4a8b6394d8fb895d81c0f22404d4c1ed990dc8662f4b6323e92f07bc1f7"
     }
   }
 }
